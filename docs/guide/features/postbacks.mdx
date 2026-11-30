@@ -116,6 +116,8 @@ A few scenarios around transaction status postbacks:
   The transaction will still be in status `5` (waiting for document).
   You need to start the transaction so Signhost knows you have finished uploading files.
 
+- A signer's `Expires` passes before they have signed. The whole transaction expires and you receive status `50` (expired), see [Expiry](../features/expiry.md).
+
 - A transaction with two signers is signed by the first signer.
   The transaction status is still `10` (waiting for signer) because Signer 2 still needs to sign!
   After end statuses such as **30** (signed), **40** (rejected), **50** (expired), **60** (cancelled), **70** (failed) you can still receive postbacks with signer activities as people might click the invite link again or download signed documents.
