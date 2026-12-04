@@ -18,6 +18,16 @@
     ]
   },
   {
+    "text": "SDKs",
+    "activeMatch": "^/sdk/",
+    "items": [
+      {
+        "text": "Viewer SDK",
+        "link": "/sdk/viewer/overview"
+      }
+    ]
+  },
+  {
     "text": "About",
     "link": "/about"
   },

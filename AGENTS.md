@@ -23,6 +23,8 @@ evidos.github.io/
 │   │   │   └── samples/      # Code samples (prefixed with _)
 │   │   ├── guides/           # Step-by-step guides
 │   │   └── start/            # Getting started content
+│   ├── sdk/                  # SDK documentation
+│   │   └── viewer/           # Viewer SDK (overview, release notes)
 │   ├── openapi/              # OpenAPI documentation
 │   └── public/               # Static assets (images, OpenAPI spec)
 ├── components/               # React components
@@ -185,6 +187,19 @@ Automatic deployment to GitHub Pages on push to `main` branch.
 2. Add entry to `docs/_nav.json` if needed for navigation
 3. Use proper frontmatter with `title`
 4. Follow capitalization and punctuation guidelines
+
+### Maintaining the Viewer SDK Docs
+
+The Viewer SDK pages in `docs/sdk/viewer/` are adapted by hand from the private `signhost-signer-sdk` repository.
+
+**Overview** (`overview.md`) comes from `viewer-sdk/README.md`. Update it when a release changes the options, callbacks, or requirements.
+
+**Release notes** (`release-notes.mdx`) come from `viewer-sdk/CHANGELOG.md`:
+
+1. Add a new `## <version>` section at the top, below the intro, with the date as `_Nov. 10, 2026_`
+2. Use the sections **Breaking changes**, **New features**, and **Bug fixes**, in that order, and leave out empty ones
+3. Remove internal entries (dependencies, tests, build, refactors), commit links, and `SIG-` ticket keys, and rewrite the rest for integrators
+4. For a breaking release, add `<Badge text="Breaking" type="danger" />` to the date line and describe what the integrator needs to do
 
 ### Adding a Code Sample
 

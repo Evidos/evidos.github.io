@@ -1,0 +1,9 @@
+[
+  {
+    "type": "dir",
+    "name": "viewer",
+    "label": "Viewer SDK",
+    "collapsible": true,
+    "collapsed": false
+  }
+]
