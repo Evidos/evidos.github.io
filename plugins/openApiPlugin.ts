@@ -258,6 +258,7 @@ export const pluginOpenApi = (
             modelName,
             modelSchema,
             discriminatorMap,
+            schema.components.schemas,
           );
 
           const filename = `${modelName}.md`;
@@ -712,10 +713,141 @@ function renderResponseContent(
  * @param discriminatorMap - Map of child schemas to their parent discriminators
  * @returns Formatted markdown document for the model
  */
-function renderModelMarkdown(
+export type StepKind = "regular" | "sign-step" | "final-sign-step";
+
+/**
+ * Reads the step kind of a verification schema from its vendor extensions:
+ * `x-sign-step` marks a step where the signer signs, `x-must-be-last` marks a
+ * sign step that has to be the very last verification. Schemas without either
+ * are regular verifications.
+ * @throws When `x-must-be-last` is set without `x-sign-step`, because the docs
+ * would then describe an impossible step.
+ */
+export function getStepKind(
+  modelName: string,
+  schema: Record<string, unknown>,
+): StepKind {
+  const signStep = schema["x-sign-step"] === true;
+  const mustBeLast = schema["x-must-be-last"] === true;
+
+  if (mustBeLast && !signStep) {
+    throw new Error(`${modelName}: x-must-be-last requires x-sign-step: true.`);
+  }
+
+  if (!signStep) {
+    return "regular";
+  }
+
+  return mustBeLast ? "final-sign-step" : "sign-step";
+}
+
+/**
+ * Renders the badges of a step kind. The badge text is plain, so the Markdown
+ * stays readable for agents that fetch the .md pages; the CSS classes only add
+ * the styling in the browser.
+ */
+export function renderStepBadges(kind: StepKind): string {
+  if (kind === "regular") {
+    return "";
+  }
+
+  const badges = [`<span class="step-badge step-badge--sign">Sign step</span>`];
+
+  if (kind === "final-sign-step") {
+    badges.push(
+      `<span class="step-badge step-badge--last">Must be last</span>`,
+    );
+  }
+
+  return badges.join(" ");
+}
+
+/**
+ * Renders the badges and a one-sentence explanation at the top of a
+ * verification model page. Regular verifications render nothing.
+ */
+export function renderStepKindInfo(
+  modelName: string,
+  schema: Record<string, unknown>,
+): string {
+  const kind = getStepKind(modelName, schema);
+
+  if (kind === "regular") {
+    return "";
+  }
+
+  const explanation =
+    kind === "final-sign-step"
+      ? "This verification is a sign step and must be the last verification, so it can be used at most once."
+      : "This verification is a sign step. Place it after all regular verifications.";
+
+  return `${renderStepBadges(kind)}\n\n${explanation}\n\n`;
+}
+
+/**
+ * Renders a table with the kind of every variant of a polymorphic schema, when
+ * at least one variant is a sign step. Generated from the vendor extensions,
+ * so it cannot disagree with the per-model badges.
+ */
+export function renderStepKindTable(
+  schema: Record<string, unknown>,
+  allSchemas: Record<string, unknown>,
+): string {
+  const variants = ((schema.oneOf ?? schema.anyOf) as unknown[] | undefined)
+    ?.map((variant) => (variant as { $ref?: string }).$ref?.split("/").pop())
+    .filter((name): name is string => name !== undefined);
+
+  if (!variants?.length) {
+    return "";
+  }
+
+  const rows = variants.map((name) => {
+    const variantSchema = (allSchemas[name] ?? {}) as Record<string, unknown>;
+    const properties = variantSchema.properties as
+      Record<string, { enum?: unknown[] }> | undefined;
+    const typeValue = properties?.Type?.enum?.[0] ?? name;
+    const kind = getStepKind(name, variantSchema);
+    const label = kind === "regular" ? "Regular" : renderStepBadges(kind);
+
+    return { name, typeValue, kind, label };
+  });
+
+  if (rows.every((row) => row.kind === "regular")) {
+    return "";
+  }
+
+  const kindOrder: Record<StepKind, number> = {
+    regular: 0,
+    "sign-step": 1,
+    "final-sign-step": 2,
+  };
+
+  rows.sort(
+    (a, b) =>
+      kindOrder[a.kind] - kindOrder[b.kind] ||
+      String(a.typeValue).localeCompare(String(b.typeValue), "en", {
+        sensitivity: "base",
+      }),
+  );
+
+  let result = `#### Step Kinds
+
+| Type | Schema | Kind |
+|------|--------|------|
+`;
+
+  for (const row of rows) {
+    result += `| \`${row.typeValue}\` | [${row.name}](${row.name}.md) | ${row.label} |\n`;
+  }
+
+  return `${result}\n`;
+}
+
+export function renderModelMarkdown(
   modelName: string,
   schema: SchemaObject,
   discriminatorMap?: Map<string, string[]>,
+  allSchemas: Record<string, unknown> = {},
 ): string {
   const schemaObj = schema as unknown as Record<string, unknown>;
 
@@ -730,13 +862,15 @@ footer: false
 
 ${schemaObj.description || ""}
 
-${renderParentTypes(modelName, discriminatorMap)}
+${renderStepKindInfo(modelName, schemaObj)}${renderParentTypes(modelName, discriminatorMap)}
 
 ${renderDiscriminator(schemaObj)}
 
 ${schemaObj.type === "object" && schemaObj.properties ? renderSchemaProperties(schemaObj, true) : ""}
 
 ${renderPolymorphicSchemas(schemaObj)} 
+
+${renderStepKindTable(schemaObj, allSchemas)}
 
 ${schemaObj.enum ? `**Possible values:** ${(schemaObj.enum as unknown[]).map((v) => `\`${v}\``).join(", ")}\n\n` : ""}
 
