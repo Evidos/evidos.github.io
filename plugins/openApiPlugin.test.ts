@@ -2,7 +2,13 @@ import { beforeAll, describe, expect, test } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 
-import { pluginOpenApi } from "./openApiPlugin";
+import SwaggerParser from "@apidevtools/swagger-parser";
+
+import {
+  getStepKind,
+  pluginOpenApi,
+  renderModelMarkdown,
+} from "./openApiPlugin";
 
 describe("OpenAPI Plugin", () => {
   const docsDir = path.join(import.meta.dir, "..", "docs");
@@ -340,6 +346,160 @@ describe("OpenAPI Plugin", () => {
           console.log("Meta files not found - skipping test");
         }
       });
+    });
+  });
+
+  describe("Step kinds", () => {
+    const schemas = {
+      SignerVerification: {
+        type: "object",
+        oneOf: [
+          { $ref: "#/components/schemas/SignerIDINVerification" },
+          { $ref: "#/components/schemas/SignerConsentVerification" },
+          { $ref: "#/components/schemas/SignerCscVerification" },
+        ],
+      },
+      SignerIDINVerification: {
+        type: "object",
+        properties: { Type: { type: "string", enum: ["iDIN"] } },
+      },
+      SignerConsentVerification: {
+        type: "object",
+        "x-sign-step": true,
+        properties: { Type: { type: "string", enum: ["Consent"] } },
+      },
+      SignerCscVerification: {
+        type: "object",
+        "x-sign-step": true,
+        "x-must-be-last": true,
+        properties: { Type: { type: "string", enum: ["CSC Qualified"] } },
+      },
+    };
+
+    test("getStepKind should derive the kind from the extensions", () => {
+      expect(getStepKind("A", schemas.SignerIDINVerification)).toBe("regular");
+      expect(getStepKind("B", schemas.SignerConsentVerification)).toBe(
+        "sign-step",
+      );
+      expect(getStepKind("C", schemas.SignerCscVerification)).toBe(
+        "final-sign-step",
+      );
+    });
+
+    test("getStepKind should reject x-must-be-last without x-sign-step", () => {
+      expect(() => getStepKind("Broken", { "x-must-be-last": true })).toThrow(
+        "Broken: x-must-be-last requires x-sign-step: true.",
+      );
+    });
+
+    test("a regular verification page should have no badge", () => {
+      const markdown = renderModelMarkdown(
+        "SignerIDINVerification",
+        schemas.SignerIDINVerification as never,
+      );
+      expect(markdown).not.toContain("step-badge");
+    });
+
+    test("a sign step page should have the sign step badge only", () => {
+      const markdown = renderModelMarkdown(
+        "SignerConsentVerification",
+        schemas.SignerConsentVerification as never,
+      );
+      expect(markdown).toContain(
+        `<span class="step-badge step-badge--sign">Sign step</span>`,
+      );
+      expect(markdown).not.toContain("Must be last");
+    });
+
+    test("a final sign step page should have both badges and say it must be last", () => {
+      const markdown = renderModelMarkdown(
+        "SignerCscVerification",
+        schemas.SignerCscVerification as never,
+      );
+      expect(markdown).toContain("Sign step</span>");
+      expect(markdown).toContain("Must be last</span>");
+      expect(markdown).toContain("must be the last verification");
+    });
+
+    test("the parent page should list the kind of every variant", () => {
+      const markdown = renderModelMarkdown(
+        "SignerVerification",
+        schemas.SignerVerification as never,
+        undefined,
+        schemas,
+      );
+      expect(markdown).toContain("#### Step Kinds");
+      expect(markdown).toContain("| `iDIN` | [SignerIDINVerification]");
+      expect(markdown).toMatch(/\| `iDIN` .* \| Regular \|/);
+      expect(markdown).toMatch(/\| `Consent` .*Sign step<\/span> \|$/m);
+      expect(markdown).toMatch(
+        /\| `CSC Qualified` .*Must be last<\/span> \|$/m,
+      );
+    });
+
+    test("the kinds table should order regular, sign step, then must be last, alphabetically within each", () => {
+      const variant = (type: string, flags = {}) => ({
+        type: "object",
+        ...flags,
+        properties: { Type: { type: "string", enum: [type] } },
+      });
+      const unordered = {
+        Parent: {
+          type: "object",
+          oneOf: ["Z", "A", "L", "S", "B"].map((name) => ({
+            $ref: `#/components/schemas/${name}`,
+          })),
+        },
+        Z: variant("zeta", {
+          "x-sign-step": true,
+          "x-must-be-last": true,
+        }),
+        A: variant("Alpha", { "x-sign-step": true }),
+        L: variant("lima"),
+        S: variant("sigma", { "x-sign-step": true }),
+        B: variant("Bravo"),
+      };
+
+      const markdown = renderModelMarkdown(
+        "Parent",
+        unordered.Parent as never,
+        undefined,
+        unordered,
+      );
+
+      const order = [...markdown.matchAll(/^\| `(\w+)` \|/gm)].map((m) => m[1]);
+      expect(order).toEqual(["Bravo", "lima", "Alpha", "sigma", "zeta"]);
+    });
+
+    test("a polymorphic schema without sign steps should have no kinds table", () => {
+      const markdown = renderModelMarkdown(
+        "SignerAuthentication",
+        {
+          type: "object",
+          oneOf: [{ $ref: "#/components/schemas/SignerIDINVerification" }],
+        } as never,
+        undefined,
+        schemas,
+      );
+      expect(markdown).not.toContain("Step Kinds");
+    });
+
+    test("the published spec should flag exactly the expected verifications", async () => {
+      const spec = (await SwaggerParser.parse(
+        path.join(docsDir, "public", "openapi.yaml"),
+      )) as unknown as {
+        components: { schemas: Record<string, Record<string, unknown>> };
+      };
+      const flagged = Object.entries(spec.components.schemas)
+        .filter(([, schema]) => schema["x-sign-step"] === true)
+        .map(([name, schema]) => [name, schema["x-must-be-last"] === true])
+        .sort();
+
+      expect(flagged).toEqual([
+        ["SignerConsentVerification", false],
+        ["SignerCscVerification", true],
+        ["SignerScribbleVerification", false],
+      ]);
     });
   });
 });

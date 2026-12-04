@@ -878,7 +878,7 @@ components:
 
         **Key Requirements:**
         - Email address is mandatory
-        - Either Authentications or Verifications must be provided (or both)
+        - Authentications and Verifications are both optional; a signer without a sign step gets a Consent verification added
         - Signers with AllowDelegation enabled cannot have Authentications
         - SendSignRequest determines if sign request emails are sent automatically
       properties:
@@ -949,25 +949,29 @@ components:
             signed.
 
 
-            **Critical Requirement:** You **must** use one of the following verification methods as the **last** verification in the list:
+            **Order:** Verifications come in two kinds. Regular verifications
 
-            - Consent
+            (for example iDIN or iDEAL) identify the signer. Sign steps (Scribble,
 
-            - PhoneNumber
+            Consent and CSC Qualified) are where the signer signs. Put all regular
 
-            - Scribble
+            verifications first and all sign steps after them. A signer can have
 
-            - CSC Qualified*
+            several of each. CSC Qualified must be the very last verification, so it
 
+            can be used at most once. A list in the wrong order is rejected with an
 
-            **Important Notes:**
-
-            - CSC Qualified **must always be the final verification** if used
-
-            - The other three methods (Consent, PhoneNumber, Scribble) can be succeeded by other verification methods
+            error and is never reordered.
 
 
-            Common mistake: Providing only authentication methods (e.g., iDIN) without including one of these required final verification methods.
+            **Default:** If the list has no sign step, a Consent step is added at the
+
+            end. `[iDIN]` is therefore valid and results in `[iDIN, Consent]`.
+
+
+            See [SignerVerification](/openapi/models/SignerVerification) for the
+
+            kind of each verification type and examples.
           items:
             $ref: "#/components/schemas/SignerVerification"
         SendSignRequest:
@@ -1365,35 +1369,34 @@ components:
 
         **Important:** The "Type" property is case-sensitive and must be capitalized.
 
-        **Critical Requirement:** You **must** use one of the following verification methods as the **last** verification in your verifications list:
+        **Kinds:** A verification is either a regular verification or a sign step. Each
+        verification type below is labelled with its kind.
 
-        - Consent
-        - PhoneNumber
-        - Scribble
-        - CSC Qualified*
+        - Regular verifications identify the signer, for example iDIN, iDEAL or PhoneNumber.
+        - Sign steps are where the signer signs: Scribble, Consent and CSC Qualified.
 
-        **Rules for CSC Qualified:**
+        **Order:**
 
-        - This method **must always be the absolute final verification** - nothing can come after it
+        - Put all regular verifications first and all sign steps after them. You can use several of each.
+        - CSC Qualified must be the very last verification, so you can use it at most once.
+        - A list in the wrong order is rejected with an error. It is never reordered.
 
-        **Rules for Consent, PhoneNumber, and Scribble:**
-
-        - These three can be used as the final verification method
-        - They are commonly used when you want additional verification steps before the final consent/signature
-
-        **Common Mistakes:**
-
-        - Using only authentication methods (e.g., iDIN) without a final verification method
-        - Placing verifications after CSC Qualified
+        **Default:** If the list has no sign step, a Consent step is added at the end.
+        `[iDIN]` is therefore valid and results in `[iDIN, Consent]`.
 
         **Valid Examples:**
 
-        - `[Consent]` ✓
-        - `[iDIN, Consent]` ✓
-        - `[iDIN, PhoneNumber]` ✓
+        - `[iDIN]` ✓ (Consent is added)
+        - `[iDIN, PhoneNumber]` ✓ (Consent is added)
+        - `[iDIN, Scribble, Consent]` ✓
+        - `[Scribble, CSC Qualified]` ✓
         - `[iDIN, CSC Qualified]` ✓
-        - `[CSC Qualified, Consent]` ✗ (Nothing can come after CSC Qualified)
-        - `[iDIN]` ✗ (Missing required final verification)
+
+        **Invalid Examples:**
+
+        - `[Consent, iDIN]` ✗ (A regular verification comes after a sign step)
+        - `[CSC Qualified, Consent]` ✗ (CSC Qualified must be the last verification)
+        - `[CSC Qualified, CSC Qualified]` ✗ (CSC Qualified can be used only once)
 
       discriminator:
         propertyName: Type
@@ -1414,6 +1417,7 @@ components:
     SignerScribbleVerification:
       type: object
       description: Handwritten signature verification
+      x-sign-step: true
       properties:
         Type:
           type: string
@@ -1573,6 +1577,7 @@ components:
     SignerConsentVerification:
       type: object
       description: Consent-based verification
+      x-sign-step: true
       properties:
         Type:
           type: string
@@ -1580,6 +1585,8 @@ components:
     SignerCscVerification:
       type: object
       description: Cloud Signature Consortium (CSC) verification
+      x-sign-step: true
+      x-must-be-last: true
       properties:
         Type:
           type: string
