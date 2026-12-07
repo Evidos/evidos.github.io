@@ -135,6 +135,13 @@ paths:
                 invalidContext:
                   value:
                     Message: "Only json objects are allowed in context properties"
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+              example:
+                title: "Bad Request"
+                status: 400
+                detail: "The team does not exist or you are not a member of it."
         "401":
           description: Unauthorized
           content:
@@ -792,9 +799,18 @@ components:
           default: 30
           minimum: 0
           maximum: 90
+        TeamId:
+          type: string
+          format: uuid
+          description: |
+            Create the transaction for this team. You must be a member of the team, otherwise the request fails with a 400 response.
+            Without a `TeamId` the transaction is personal. Team members can view and manage the transaction like its creator.
+          example: "3f2b8c1e-9d4a-4e6b-8a57-1c2d3e4f5a6b"
         SendEmailNotifications:
           type: boolean
-          description: Whether to send email notifications to signers and receivers
+          description: |
+            Whether the creator of the transaction receives the sender notifications by email.
+            When the transaction belongs to a team with a team email address, that address always receives the sender notifications, regardless of this setting.
           example: true
           default: true
         SignRequestMode:
@@ -872,7 +888,9 @@ components:
           example: 30
         SendEmailNotifications:
           type: boolean
-          description: Send e-mail notifications to the sender.
+          description: |
+            Send e-mail notifications to the sender. This applies only to emails to the creator of the transaction.
+            When the transaction belongs to a team with a team email address, that address always receives the sender notifications, regardless of this setting.
           example: true
         SignRequestMode:
           type: integer
@@ -965,6 +983,13 @@ components:
             and all required signatures have been obtained.
           items:
             $ref: "#/components/schemas/Receiver"
+        Team:
+          description: |
+            The team the transaction belongs to. `null` for personal transactions.
+            Team members can view and manage the transaction like its creator.
+          oneOf:
+            - $ref: "#/components/schemas/Team"
+            - type: "null"
         CancelationReason:
           type: string
           description: >
