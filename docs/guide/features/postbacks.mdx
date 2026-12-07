@@ -398,6 +398,9 @@ Once the first postback request completes the deferred requests will be processe
   "ModifiedDateTime": "2016-06-15T23:38:16.0000000+02:00",
   "CanceledDateTime": null,
   "Context": null,
+  "Team": null,
   "Checksum": "b5a99e1de5b9e0e9915df09d3b819be188dae900"
 }
 ```
+
+`Team` is `null` for a personal transaction. For a transaction that belongs to a team it contains the team's `Id` and `Name`. The postback checksum is not affected.
