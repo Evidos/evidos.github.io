@@ -63,7 +63,7 @@ The viewer loads the pdfium WebAssembly engine and its PDF fallback fonts from t
 
 ## Get a signer ID
 
-Each viewer is for a single signer. To get that signer, create a transaction with the REST API. [Step 2 of the Quick start](../../guide/start/quick-start.md#step-2-create-your-first-transaction) shows how to create a transaction, upload a document, and start it. The response contains the signer ID that you pass as `signerId`.
+Each viewer is for a single signer. To get that signer, create a transaction with the REST API. [Step 2 of the Quick start](../../guide/start/quick-start.md#step-2-create-your-first-transaction) shows how to create a transaction, upload a document, and start it. Pass the `UniqueId` of the signer from the response (`Signers[].UniqueId`) as `signerId`.
 
 The transaction must be started.
 
