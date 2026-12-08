@@ -1,5 +1,5 @@
 ---
-title: Introducing the Signhost Viewer SDK
+title: Introducing the Signhost Web SDK
 date: 2026-12-09 08:00:00
 outline: false
 sidebar: false
@@ -7,9 +7,9 @@ sidebar: false
 
 _December 09, 2026_
 
-# Introducing the Signhost Viewer SDK
+# Introducing the Signhost Web SDK
 
-We're releasing version 1.0.0 of the Signhost Viewer SDK, our first public release. The SDK is a JavaScript package that embeds the Signhost signing experience in your own web application. Your signers review and sign documents without leaving your site, and your application is notified of the outcome.
+We're releasing version 1.0.0 of the Signhost Web SDK, our first public release. The SDK is a JavaScript package that embeds the Signhost signing experience in your own web application. Your signers review and sign documents without leaving your site, and your application is notified of the outcome.
 
 ## What the SDK does
 
@@ -41,8 +41,8 @@ The SDK is an ES module package for applications built with a bundler such as Vi
 
 ## Learn more
 
-- **Overview:** installation, options, callbacks, and requirements in the [Viewer SDK documentation](../../sdk/viewer/overview.md)
-- **Release notes:** what changed in each version in the [Viewer SDK release notes](../../sdk/viewer/release-notes.mdx)
+- **Overview:** installation, options, callbacks, and requirements in the [Web SDK documentation](../../sdk/viewer/overview.md)
+- **Release notes:** what changed in each version in the [Web SDK release notes](../../sdk/viewer/release-notes.mdx)
 
 ## Need help?
 

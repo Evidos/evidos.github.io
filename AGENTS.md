@@ -24,7 +24,7 @@ evidos.github.io/
 │   │   ├── guides/           # Step-by-step guides
 │   │   └── start/            # Getting started content
 │   ├── sdk/                  # SDK documentation
-│   │   └── viewer/           # Viewer SDK (overview, release notes)
+│   │   └── viewer/           # Web SDK (overview, release notes)
 │   ├── openapi/              # OpenAPI documentation
 │   └── public/               # Static assets (images, OpenAPI spec)
 ├── components/               # React components
@@ -188,9 +188,9 @@ Automatic deployment to GitHub Pages on push to `main` branch.
 3. Use proper frontmatter with `title`
 4. Follow capitalization and punctuation guidelines
 
-### Maintaining the Viewer SDK Docs
+### Maintaining the Web SDK Docs
 
-The Viewer SDK pages in `docs/sdk/viewer/` are adapted by hand from the private `signhost-signer-sdk` repository.
+The Web SDK pages in `docs/sdk/viewer/` are adapted by hand from the private `signhost-signer-sdk` repository.
 
 **Overview** (`overview.md`) comes from `viewer-sdk/README.md`. Update it when a release changes the options, callbacks, or requirements.
 

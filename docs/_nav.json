@@ -22,7 +22,7 @@
     "activeMatch": "^/sdk/",
     "items": [
       {
-        "text": "Viewer SDK",
+        "text": "Web SDK",
         "link": "/sdk/viewer/overview"
       }
     ]

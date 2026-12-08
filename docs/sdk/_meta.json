@@ -2,7 +2,7 @@
   {
     "type": "dir",
     "name": "viewer",
-    "label": "Viewer SDK",
+    "label": "Web SDK",
     "collapsible": true,
     "collapsed": false
   }

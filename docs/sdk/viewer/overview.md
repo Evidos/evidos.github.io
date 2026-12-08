@@ -1,11 +1,11 @@
 ---
-title: Viewer SDK
+title: Web SDK
 description: Embed the Entrust Signhost signing experience in your web application.
 ---
 
-# Viewer SDK
+# Web SDK
 
-The Signhost Viewer SDK (`@entrust.corporation/signhost-viewer`) embeds the Signhost signing experience in your own web application. Create a viewer for a signer and the SDK renders the document, handles identity verification and signing, and reports the outcome back through callbacks. The viewer is available in 26 languages.
+The Signhost Web SDK (`@entrust.corporation/signhost-viewer`) embeds the Signhost signing experience in your own web application. Create a viewer for a signer and the SDK renders the document, handles identity verification and signing, and reports the outcome back through callbacks. The viewer is available in 26 languages.
 
 See the [release notes](./release-notes.mdx) for the changes in each version and the version support policy.
 
@@ -63,11 +63,9 @@ The viewer loads the pdfium WebAssembly engine and its PDF fallback fonts from t
 
 ## Get a signer ID
 
-Each viewer is for a single signer. To get that signer, create a transaction with the REST API. [Step 2 of the Quick start](../../guide/start/quick-start.md#step-2-create-your-first-transaction) shows how to create a transaction, upload a document, and start it.
+Each viewer is for a single signer. To get that signer, create a transaction with the REST API. [Step 2 of the Quick start](../../guide/start/quick-start.md#step-2-create-your-first-transaction) shows how to create a transaction, upload a document, and start it. The response contains the signer ID that you pass as `signerId`.
 
-The response contains a `SignUrl` for each signer, such as `https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034`. The GUID at the end of the URL is the signer ID that you pass as `signerId`.
-
-The transaction must be started. For a transaction that is not started, or that is already completed, cancelled, or expired, the viewer calls `onError`, see [onError](#onerror).
+The transaction must be started.
 
 ## Quick start
 
