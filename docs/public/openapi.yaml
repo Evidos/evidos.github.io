@@ -248,7 +248,7 @@ paths:
     delete:
       operationId: deleteTransaction
       summary: Delete / Cancel a Transaction
-      description: >
+      description: |
         What this request does depends on the status of the transaction.
 
         ### Transaction not completed (Status 5, 10 or 20)
@@ -265,8 +265,9 @@ paths:
 
         The request asks for the uploaded documents and sensitive data to be removed at the next clean-up.
 
-        A cancelled transaction (Status 60) is completed. Cancelling it does not remove its data immediately.
-        Deleting it later is a separate request. You never need to repeat this request for a transaction that is not completed.
+        A cancelled transaction (Status 60) is completed. Cancelling it does not remove its data immediately. Deleting it later is a separate request.
+
+        You never need to repeat this request for a transaction that is not completed.
       tags:
         - Transactions
       parameters:
