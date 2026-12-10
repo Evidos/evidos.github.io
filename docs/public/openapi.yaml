@@ -1077,6 +1077,13 @@ components:
           type: string
           description: Unique signer identifier
           example: "signer1"
+        UniqueId:
+          type: string
+          format: uuid
+          description: >
+            Server-generated unique identifier of the signer. It is the identifier in the signer's `SignUrl`,
+            and the value to use as `signerId` in the Signhost Web SDK.
+          example: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
         Expires:
           type: string
           format: date-time
@@ -1192,6 +1199,13 @@ components:
           type: string
           description: Name of the delegate signer
           example: "Jane Smith"
+        DelegateSignerId:
+          type: string
+          format: uuid
+          description: >
+            Server-generated unique identifier of the delegate signer. It is the identifier in `DelegateSignUrl`,
+            and the value to use as `signerId` with the `DelegateSignFlow` of the Signhost Web SDK.
+          example: "5b1f4d3e-8a2c-4c67-9e0f-1a2b3c4d5e6f"
         DelegateSignUrl:
           type: string
           format: uri

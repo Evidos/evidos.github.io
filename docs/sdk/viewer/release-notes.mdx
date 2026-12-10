@@ -1,0 +1,33 @@
+---
+title: Web SDK release notes
+description: Release notes for the Entrust Signhost Web SDK, newest version first.
+---
+
+import { Badge } from "@rspress/core/theme";
+
+# Web SDK release notes
+
+Changes to the Signhost Web SDK (`@entrust.corporation/signhost-viewer`), newest version first. New releases are also listed on the [npm package page](https://www.npmjs.com/package/@entrust.corporation/signhost-viewer). New to the SDK? See the [overview](./overview.md).
+
+:::info Version support
+Each major.minor version is supported for 6 months after the next major.minor version is released. Patches have no separate lifecycle, and support applies only to the latest patch of a supported version.
+
+If an exceptional situation requires a different end-of-support timeline, Entrust announces it on the [Signhost status page](https://status.signhost.com/).
+:::
+
+## 1.0.0 {#v1-0-0}
+
+_Dec. 10, 2026_
+
+First public release of the Signhost Web SDK. The SDK embeds the Signhost signing experience in your web application. See the [overview](./overview.md) to get started.
+
+### New features
+
+- Embedded signing for the four Signhost flows: signing, delegating, batch signing, and downloading signed documents
+- Identity verification in the viewer with DigiD, eHerkenning, iDEAL, iDIN, itsme, SURFnet, Onfido, SMS, and OpenID Connect providers, plus consent
+- Qualified signatures with Cloud Signature Consortium (CSC) providers and External Qualified
+- Hand-drawn signatures
+- Callbacks for when the viewer is ready and when the signer completes, declines, or delegates, and for errors
+- Branding with the `appearance` option, or with the branding configured in Signhost
+- Support for 26 languages
+- TypeScript types

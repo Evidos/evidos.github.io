@@ -1,0 +1,9 @@
+[
+  {
+    "type": "dir",
+    "name": "viewer",
+    "label": "Web SDK",
+    "collapsible": true,
+    "collapsed": false
+  }
+]

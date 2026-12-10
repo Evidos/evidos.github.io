@@ -40,6 +40,7 @@ These libraries are built and maintained by Signhost:
 
 - [C# .Net Client Library](https://github.com/Evidos/SignhostClientLibrary)
 - [C# .Net Client Library (Polly)](https://github.com/Evidos/SignhostClientLibrary.polly)
+- [Web SDK (JavaScript)](../../sdk/viewer/overview.md)
 
 ### Community Libraries
 

@@ -9,6 +9,12 @@ footer: false
 
 Check here for the latest articles and release announcements about the Signhost REST API and SDKs.
 
+## [Introducing the Signhost Web SDK](./post/2026-12-10-introducing-the-viewer-sdk.md)
+
+**December 10, 2026**
+
+Version 1.0.0 of the Signhost Web SDK, our first public release, embeds the signing experience in your own web application.
+
 ## [Deprecating Weak Algorithms](./post/2025-04-01-deprecating-weak-algorithms.md)
 
 **April 01, 2025**
