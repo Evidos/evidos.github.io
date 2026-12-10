@@ -251,7 +251,7 @@ paths:
       description: |
         What this request does depends on the status of the transaction.
 
-        ### Transaction not completed (Status 5, 10 or 20)
+        ### Transaction not completed (Status 5 or 10)
 
         The transaction is cancelled. Its status is set to 60 (Cancelled) and the `Reason` is stored.
 
