@@ -1,11 +1,11 @@
 ---
 title: Introducing the Signhost Web SDK
-date: 2026-12-09 08:00:00
+date: 2026-12-10 08:00:00
 outline: false
 sidebar: false
 ---
 
-_December 09, 2026_
+_December 10, 2026_
 
 # Introducing the Signhost Web SDK
 
