@@ -36,7 +36,6 @@ Form Sets are collections of form fields that can be assigned to specific signer
 | `Signature`  | Create a signature field for a signer | Recommended: Width: 140, Height: 70        | Legal signatures, approvals     |
 | `SingleLine` | Create a single line text input field |                                            | Names, addresses, phone numbers |
 | `Check`      | Create a checkbox                     | `Value`: The checked value of the checkbox | Agreements, confirmations       |
-| `Seal`       | Create a seal signature               | _Not yet implemented_                      | Official document sealing       |
 
 #### Field Type Examples
 
