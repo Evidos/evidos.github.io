@@ -60,7 +60,7 @@ paths:
         - If `Seal` is false, at least one signer must be provided
         - Providing no signers with `Seal` true allows for automatic sealing.
         - Signers with `AllowDelegation` enabled cannot have authentications
-        - If any signer has `SendSignRequest` enabled, `SignRequestMode` defaults to 2
+        - If any signer has `SendSignRequest` enabled and `SignRequestMode` is 0, it defaults to 2 (sequential)
         - Authentication array requires explicit versioning header (Accept: application/json;version=1)
         - The `Type` property in authentication/verification objects is case-sensitive and must be capitalized
       tags:
@@ -248,22 +248,26 @@ paths:
     delete:
       operationId: deleteTransaction
       summary: Delete / Cancel a Transaction
-      description: >
-        ### Cancelling a Transaction
+      description: |
+        What this request does depends on the status of the transaction.
 
-        When a transaction is not in an end-state (eg. Status = 5, 10, or 20) the transaction will be cancelled and deleted.
+        ### Transaction not completed (Status 5 or 10)
 
-        When cancelling a transaction, you can choose to send an email notification to any awaiting signers informing them that the transaction has been cancelled.
+        The transaction is cancelled. Its status is set to 60 (Cancelled) and the `Reason` is stored.
 
-        The status of the transaction will be set to cancelled.
+        If `SendNotifications` is true, signers who received a sign request are notified of the cancellation.
 
-        ### Deleting a Transaction
+        The transaction and its data are scheduled for removal. The exact moment is not guaranteed.
 
-        When a transaction is in an end-state (eg. Status = 30, 40, 50, or 60) the transaction will be deleted.
+        ### Transaction completed (Status 30, 40, 50, 60 or 70)
 
-        When deleting a transaction, you can choose to send an email notification to any awaiting signers informing them that the transaction has been deleted.
+        The transaction is final, so its status does not change and no notifications are sent.
 
-        The status of the transaction will remain the same but any uploaded documents and sensitive data will be deleted as soon as possible.
+        The request asks for the uploaded documents and sensitive data to be removed at the next clean-up.
+
+        A cancelled transaction (Status 60) is completed. Cancelling it does not remove its data immediately. Deleting it later is a separate request.
+
+        You never need to repeat this request for a transaction that is not completed.
       tags:
         - Transactions
       parameters:
@@ -699,10 +703,13 @@ components:
         SignRequestMode:
           type: integer
           description: |
-            Mode for sign request delivery:
-            - 0: No sign requests
-            - 1: Send immediately
-            - 2: Send when ready (default when signers have SendSignRequest enabled)
+            Controls when signers receive their sign request. Only signers with `SendSignRequest`
+            enabled are invited.
+            - 0: No preference. Defaults to 2 when any signer has `SendSignRequest` enabled,
+              otherwise no sign requests are sent.
+            - 1: Simultaneous. All signers are invited at the same time.
+            - 2: Sequential. Signers are invited one at a time, in `Order`. The next signer is
+              invited after the previous signer has signed.
           enum: [0, 1, 2]
           default: 2
           example: 2
@@ -776,12 +783,15 @@ components:
         SignRequestMode:
           type: integer
           description: |
-            Sign request delivery mode
-              - 1: Send immediately
-              - 2: Send sequentially when ready (default when signers have SendSignRequest enabled)
-            **Note:** Ignored if `SendSignRequest` is set to false.
+            Controls when signers receive their sign request. Only signers with `SendSignRequest`
+            enabled are invited.
+            - 0: No sign requests are sent. No signer has `SendSignRequest` enabled.
+            - 1: Simultaneous. All signers are invited at the same time.
+            - 2: Sequential. Signers are invited one at a time, in `Order`. The next signer is
+              invited after the previous signer has signed.
           format: int32
           enum:
+            - 0
             - 1
             - 2
           example: 1
@@ -1833,8 +1843,8 @@ components:
                   Left: 100
                   Width: 200
                   Height: 50
-              "date_field":
-                Type: "Date"
+              "name_field":
+                Type: "SingleLine"
                 Location:
                   PageNumber: 2
                   Top: 600
@@ -1872,11 +1882,9 @@ components:
         Value:
           description: |
             The value content for the field. The type and format depend on the field type:
-            - Signature/Seal fields: Usually null or empty until signed
+            - Signature fields: Usually null or empty until signed
             - Text fields (SingleLine): String values
-            - Number fields: Numeric values
-            - Date fields: Date string in appropriate format
-            - Check/Radio fields: Boolean values or selection identifiers
+            - Check fields: The value of the checkbox when checked
           oneOf:
             - type: string
               description: "Text content for text-based fields"
@@ -1893,22 +1901,14 @@ components:
         Specifies the type of interaction or data entry required for this field. Different types have 
         different behaviors and validation rules in the signing interface.
       enum:
-        - "Seal"
         - "Signature"
         - "Check"
-        - "Radio"
         - "SingleLine"
-        - "Number"
-        - "Date"
       example: "Signature"
       x-enum-descriptions:
-        Seal: "Official seal or stamp area, typically for organizational authentication"
         Signature: "Digital signature field where users draw or type their signature"
         Check: "Checkbox for boolean yes/no selections"
-        Radio: "Radio button for single selection from multiple options"
         SingleLine: "Single-line text input field for names, addresses, etc."
-        Number: "Numeric input field with validation for numerical data"
-        Date: "Date picker or date input field with date format validation"
     FileFieldLocation:
       type: object
       description: |
@@ -1983,7 +1983,7 @@ components:
           example: "Contract terms changed"
         SendNotifications:
           type: boolean
-          description: Whether to notify signers about the cancellation. Note that this only applies when SendSignRequest has been set to true during the transaction creation.
+          description: Whether to notify signers about the cancellation. Only applies to a transaction that is not completed, and only to signers who received a sign request.
           default: false
           example: true
     ErrorResponse:
