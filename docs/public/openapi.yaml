@@ -1005,6 +1005,14 @@ components:
           oneOf:
             - $ref: "#/components/schemas/Team"
             - type: "null"
+        CancelledBy:
+          description: |
+            The user who cancelled the transaction. Absent when the transaction was not cancelled, or was cancelled before this was recorded.
+          $ref: "#/components/schemas/TransactionActor"
+        DeletedBy:
+          description: |
+            The user who deleted the transaction. Absent when the transaction was not deleted, or was deleted before this was recorded.
+          $ref: "#/components/schemas/TransactionActor"
         CancelationReason:
           type: string
           description: >
@@ -2117,6 +2125,24 @@ components:
           description: Whether to notify signers about the cancellation. Only applies to a transaction that is not completed, and only to signers who received a sign request.
           default: false
           example: true
+    TransactionActor:
+      type: object
+      description: The user who performed an action on a transaction.
+      properties:
+        Id:
+          type: string
+          format: uuid
+          description: Unique user identifier
+          example: "7a1d4c52-3b8e-4f90-a6d2-5e9c0b1f8a34"
+        Email:
+          type:
+            - string
+            - "null"
+          description: Email address of the user; `null` when the user no longer exists.
+          example: "member@example.com"
+      required:
+        - Id
+        - Email
     Team:
       type: object
       description: A team of users within an organization. Teams are managed in the Signhost portal.
