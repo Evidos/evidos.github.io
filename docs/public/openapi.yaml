@@ -102,6 +102,42 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Transaction"
+              example:
+                Id: "550e8400-e29b-41d4-a716-446655440000"
+                Seal: false
+                Reference: "CONTRACT-2024-001"
+                PostbackUrl: "https://example.com/webhook/signhost"
+                DaysToExpire: 30
+                SendEmailNotifications: true
+                SignRequestMode: 2
+                Language: "en-US"
+                Status: 5
+                Context:
+                  department: "HR"
+                  contract_type: "employment"
+                CreatedDateTime: "2024-01-15T10:30:00Z"
+                ModifiedDateTime: "2024-01-15T10:30:00Z"
+                Files: {}
+                Signers:
+                  - Id: "signer1"
+                    UniqueId: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    Email: "john.doe@example.com"
+                    Verifications:
+                      - Type: "Scribble"
+                        RequireHandsignature: true
+                    SendSignRequest: true
+                    SignRequestMessage: "Please review and sign the attached employment contract."
+                    Language: "en-US"
+                    SignUrl: "https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T10:30:00Z"
+                Receivers:
+                  - Id: "880e8400-e29b-41d4-a716-446655440003"
+                    Email: "hr@example.com"
+                    Message: "The employment contract has been signed and is attached."
+                    Language: "en-US"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T10:30:00Z"
         "400":
           description: Bad request - validation error
           content:
@@ -226,6 +262,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Transaction"
+              example:
+                Id: "550e8400-e29b-41d4-a716-446655440000"
+                Seal: false
+                Reference: "CONTRACT-2024-001"
+                PostbackUrl: "https://example.com/webhook/signhost"
+                DaysToExpire: 30
+                SendEmailNotifications: true
+                SignRequestMode: 2
+                Language: "en-US"
+                Status: 30
+                Context:
+                  department: "HR"
+                  contract_type: "employment"
+                CreatedDateTime: "2024-01-15T10:30:00Z"
+                ModifiedDateTime: "2024-01-15T16:45:00Z"
+                Files:
+                  contract.pdf:
+                    DisplayName: "Employment Contract.pdf"
+                    Links:
+                      - Rel: "file"
+                        Type: "application/pdf"
+                        Link: "https://api.signhost.com/api/transaction/550e8400-e29b-41d4-a716-446655440000/file/contract.pdf"
+                Signers:
+                  - Id: "signer1"
+                    UniqueId: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    Email: "john.doe@example.com"
+                    Verifications:
+                      - Type: "Scribble"
+                        RequireHandsignature: true
+                    SendSignRequest: true
+                    SignRequestMessage: "Please review and sign the attached employment contract."
+                    Language: "en-US"
+                    SignUrl: "https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    ShowUrl: "https://view.signhost.com/show/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    ReceiptUrl: "https://view.signhost.com/receipt/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    SignedDateTime: "2024-01-15T16:45:00Z"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T16:45:00Z"
+                Receivers:
+                  - Id: "880e8400-e29b-41d4-a716-446655440003"
+                    Email: "hr@example.com"
+                    Message: "The employment contract has been signed and is attached."
+                    Language: "en-US"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T10:30:00Z"
         "401":
           description: Unauthorized - user not owner of transaction
           content:
@@ -245,6 +326,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Transaction"
+              example:
+                Id: "550e8400-e29b-41d4-a716-446655440000"
+                Reference: "CONTRACT-2024-001"
+                Status: 50
+                CreatedDateTime: "2024-01-15T10:30:00Z"
+                ModifiedDateTime: "2024-02-14T10:30:00Z"
         "500":
           description: Internal server error
           content:
@@ -299,6 +386,44 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Transaction"
+              example:
+                Id: "550e8400-e29b-41d4-a716-446655440000"
+                Seal: false
+                Reference: "CONTRACT-2024-001"
+                PostbackUrl: "https://example.com/webhook/signhost"
+                DaysToExpire: 30
+                SendEmailNotifications: true
+                SignRequestMode: 2
+                Language: "en-US"
+                Status: 60
+                Context:
+                  department: "HR"
+                  contract_type: "employment"
+                CreatedDateTime: "2024-01-15T10:30:00Z"
+                ModifiedDateTime: "2024-01-16T09:00:00Z"
+                CanceledDateTime: "2024-01-16T09:00:00Z"
+                CancelationReason: "Contract terms changed"
+                Files: {}
+                Signers:
+                  - Id: "signer1"
+                    UniqueId: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    Email: "john.doe@example.com"
+                    Verifications:
+                      - Type: "Scribble"
+                        RequireHandsignature: true
+                    SendSignRequest: true
+                    SignRequestMessage: "Please review and sign the attached employment contract."
+                    Language: "en-US"
+                    SignUrl: "https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-16T09:00:00Z"
+                Receivers:
+                  - Id: "880e8400-e29b-41d4-a716-446655440003"
+                    Email: "hr@example.com"
+                    Message: "The employment contract has been signed and is attached."
+                    Language: "en-US"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T10:30:00Z"
         "401":
           description: Unauthorized - user not creator of transaction
           content:
@@ -746,11 +871,23 @@ components:
           description: List of signers for the transaction
           items:
             $ref: "#/components/schemas/CreateSignerRequest"
+          example:
+            - Email: "john.doe@example.com"
+              SendSignRequest: true
+              SignRequestMessage: "Please review and sign the attached employment contract."
+              Language: "en-US"
+              Verifications:
+                - Type: "Scribble"
+                  RequireHandsignature: true
         Receivers:
           type: array
           description: List of receivers who get copies of completed documents
           items:
             $ref: "#/components/schemas/CreateReceiverRequest"
+          example:
+            - Email: "hr@example.com"
+              Message: "The employment contract has been signed and is attached."
+              Language: "en-US"
       required:
         - Seal
     Transaction:
@@ -842,6 +979,9 @@ components:
           description: |
             Custom JSON object for additional transaction metadata that was provided during creation.
           additionalProperties: true
+          example:
+            department: "HR"
+            contract_type: "employment"
         CreatedDateTime:
           type: string
           format: date-time
@@ -864,6 +1004,13 @@ components:
             Key is the file ID, value is the file information.
           additionalProperties:
             $ref: "#/components/schemas/FileEntry"
+          example:
+            contract.pdf:
+              DisplayName: "Employment Contract.pdf"
+              Links:
+                - Rel: "file"
+                  Type: "application/pdf"
+                  Link: "https://api.signhost.com/api/transaction/550e8400-e29b-41d4-a716-446655440000/file/contract.pdf"
         Signers:
           type: array
           description: |
@@ -872,6 +1019,19 @@ components:
             an individual who needs to sign the document or has already completed the signing process.
           items:
             $ref: "#/components/schemas/Signer"
+          example:
+            - Id: "signer1"
+              UniqueId: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+              Email: "john.doe@example.com"
+              Verifications:
+                - Type: "Scribble"
+                  RequireHandsignature: true
+              SendSignRequest: true
+              SignRequestMessage: "Please review and sign the attached employment contract."
+              Language: "en-US"
+              SignUrl: "https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+              CreatedDateTime: "2024-01-15T10:30:00Z"
+              ModifiedDateTime: "2024-01-15T10:30:00Z"
         Receivers:
           type: array
           description: |
@@ -880,6 +1040,13 @@ components:
             and all required signatures have been obtained.
           items:
             $ref: "#/components/schemas/Receiver"
+          example:
+            - Id: "880e8400-e29b-41d4-a716-446655440003"
+              Email: "hr@example.com"
+              Message: "The employment contract has been signed and is attached."
+              Language: "en-US"
+              CreatedDateTime: "2024-01-15T10:30:00Z"
+              ModifiedDateTime: "2024-01-15T10:30:00Z"
         CancelationReason:
           type: string
           description: >
