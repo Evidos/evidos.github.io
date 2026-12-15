@@ -14,6 +14,19 @@ ogImageUrl.pathname = "/og_image.png";
 
 export default defineConfig({
   builderConfig: {
+    tools: {
+      // Dev only. @rsbuild/plugin-react 2.x passes an empty `exclude` to the React
+      // Refresh plugin, which drops its default node_modules exclusion. Refresh then
+      // appends `Promise.resolve()` to @scalar/typebox's promise module, which
+      // declares its own function named Promise, and the live API page crashes.
+      bundlerChain: (chain, { CHAIN_ID }) => {
+        if (chain.plugins.has(CHAIN_ID.PLUGIN.REACT_FAST_REFRESH)) {
+          chain
+            .plugin(CHAIN_ID.PLUGIN.REACT_FAST_REFRESH)
+            .tap((args) => [{ ...args[0], exclude: /node_modules/ }]);
+        }
+      },
+    },
     plugins: [
       pluginOpenGraph({
         title: "Signhost Developer Hub",
