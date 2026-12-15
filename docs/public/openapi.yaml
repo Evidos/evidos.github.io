@@ -126,9 +126,15 @@ paths:
                 delegationWithAuth:
                   value:
                     Message: "Signer cannot have AllowDelegation enabled when authentications are present."
-                missingVerification:
+                signStepNotLast:
                   value:
-                    Message: "At least one verification or authentication is required"
+                    Message: "Verification 'iDIN' must come before the sign step 'Consent'. Sign steps must be placed at the end of the verifications array."
+                finalSignStepNotLast:
+                  value:
+                    Message: "Verification 'CSC Qualified' must be the last verification."
+                multipleFinalSignSteps:
+                  value:
+                    Message: "Only one of the verifications 'CSC Qualified', 'CSC Qualified' is allowed per signer, because each of them must be the last verification."
                 versioningRequired:
                   value:
                     Message: "Versioning header must be explicitly provided to use the Authentication array."
