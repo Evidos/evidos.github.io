@@ -970,11 +970,6 @@ components:
           format: date-time
           description: When the transaction was last modified
           example: "2025-07-23T18:09:28.3503174+02:00"
-        CanceledDateTime:
-          type: string
-          format: date-time
-          description: When the transaction was cancelled, if applicable
-          example: "2025-07-23T18:09:28.3503174+02:00"
         Files:
           type: object
           description: |
@@ -1007,11 +1002,11 @@ components:
             - type: "null"
         CancelledBy:
           description: |
-            The user who cancelled the transaction. Absent when the transaction was not cancelled, or was cancelled before this was recorded.
+            The user who cancelled the transaction. Absent when the transaction was not cancelled.
           $ref: "#/components/schemas/TransactionActor"
         DeletedBy:
           description: |
-            The user who deleted the transaction. Absent when the transaction was not deleted, or was deleted before this was recorded.
+            The user who deleted the transaction. Absent when the transaction was not deleted.
           $ref: "#/components/schemas/TransactionActor"
         CancelationReason:
           type: string
@@ -2140,9 +2135,15 @@ components:
             - "null"
           description: Email address of the user; `null` when the user no longer exists.
           example: "member@example.com"
+        Timestamp:
+          type: string
+          format: date-time
+          description: When the action was performed
+          example: "2026-12-15T13:00:00+01:00"
       required:
         - Id
         - Email
+        - Timestamp
     Team:
       type: object
       description: A team of users within an organization. Teams are managed in the Signhost portal.
