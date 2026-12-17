@@ -197,7 +197,7 @@ The Web SDK pages in `docs/sdk/viewer/` are adapted by hand from the private `si
 **Release notes** (`release-notes.mdx`) come from `viewer-sdk/CHANGELOG.md`:
 
 1. Add a new `## <version>` section at the top, below the intro, with the date as `_Nov. 10, 2026_`
-2. Use the sections **Breaking changes**, **New features**, and **Bug fixes**, in that order, and leave out empty ones
+2. Use the sections **Breaking changes**, **New features**, **Changes** (visible changes to existing behavior that are neither a feature nor a fix), and **Bug fixes**, in that order, and leave out empty ones
 3. Remove internal entries (dependencies, tests, build, refactors), commit links, and `SIG-` ticket keys, and rewrite the rest for integrators
 4. For a breaking release, add `<Badge text="Breaking" type="danger" />` to the date line and describe what the integrator needs to do
 
