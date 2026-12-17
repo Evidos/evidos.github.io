@@ -144,9 +144,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-              example:
-                Message: "Invalid request data provided."
               examples:
+                invalidRequestData:
+                  value:
+                    Message: "Invalid request data provided."
                 invalidJson:
                   value:
                     Message: "Invalid json structure provided."
