@@ -102,6 +102,42 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Transaction"
+              example:
+                Id: "550e8400-e29b-41d4-a716-446655440000"
+                Seal: false
+                Reference: "CONTRACT-2024-001"
+                PostbackUrl: "https://example.com/webhook/signhost"
+                DaysToExpire: 30
+                SendEmailNotifications: true
+                SignRequestMode: 2
+                Language: "en-US"
+                Status: 5
+                Context:
+                  department: "HR"
+                  contract_type: "employment"
+                CreatedDateTime: "2024-01-15T10:30:00Z"
+                ModifiedDateTime: "2024-01-15T10:30:00Z"
+                Files: {}
+                Signers:
+                  - Id: "signer1"
+                    UniqueId: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    Email: "john.doe@example.com"
+                    Verifications:
+                      - Type: "Scribble"
+                        RequireHandsignature: true
+                    SendSignRequest: true
+                    SignRequestMessage: "Please review and sign the attached employment contract."
+                    Language: "en-US"
+                    SignUrl: "https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T10:30:00Z"
+                Receivers:
+                  - Id: "880e8400-e29b-41d4-a716-446655440003"
+                    Email: "hr@example.com"
+                    Message: "The employment contract has been signed and is attached."
+                    Language: "en-US"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T10:30:00Z"
         "400":
           description: Bad request - validation error
           content:
@@ -126,9 +162,15 @@ paths:
                 delegationWithAuth:
                   value:
                     Message: "Signer cannot have AllowDelegation enabled when authentications are present."
-                missingVerification:
+                signStepNotLast:
                   value:
-                    Message: "At least one verification or authentication is required"
+                    Message: "Verification 'iDIN' must come before the sign step 'Consent'. Sign steps must be placed at the end of the verifications array."
+                finalSignStepNotLast:
+                  value:
+                    Message: "Verification 'CSC Qualified' must be the last verification."
+                multipleFinalSignSteps:
+                  value:
+                    Message: "Only one of the verifications 'CSC Qualified', 'CSC Qualified' is allowed per signer, because each of them must be the last verification."
                 versioningRequired:
                   value:
                     Message: "Versioning header must be explicitly provided to use the Authentication array."
@@ -220,6 +262,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Transaction"
+              example:
+                Id: "550e8400-e29b-41d4-a716-446655440000"
+                Seal: false
+                Reference: "CONTRACT-2024-001"
+                PostbackUrl: "https://example.com/webhook/signhost"
+                DaysToExpire: 30
+                SendEmailNotifications: true
+                SignRequestMode: 2
+                Language: "en-US"
+                Status: 30
+                Context:
+                  department: "HR"
+                  contract_type: "employment"
+                CreatedDateTime: "2024-01-15T10:30:00Z"
+                ModifiedDateTime: "2024-01-15T16:45:00Z"
+                Files:
+                  contract.pdf:
+                    DisplayName: "Employment Contract.pdf"
+                    Links:
+                      - Rel: "file"
+                        Type: "application/pdf"
+                        Link: "https://api.signhost.com/api/transaction/550e8400-e29b-41d4-a716-446655440000/file/contract.pdf"
+                Signers:
+                  - Id: "signer1"
+                    UniqueId: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    Email: "john.doe@example.com"
+                    Verifications:
+                      - Type: "Scribble"
+                        RequireHandsignature: true
+                    SendSignRequest: true
+                    SignRequestMessage: "Please review and sign the attached employment contract."
+                    Language: "en-US"
+                    SignUrl: "https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    ShowUrl: "https://view.signhost.com/show/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    ReceiptUrl: "https://view.signhost.com/receipt/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    SignedDateTime: "2024-01-15T16:45:00Z"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T16:45:00Z"
+                Receivers:
+                  - Id: "880e8400-e29b-41d4-a716-446655440003"
+                    Email: "hr@example.com"
+                    Message: "The employment contract has been signed and is attached."
+                    Language: "en-US"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T10:30:00Z"
         "401":
           description: Unauthorized - user not owner of transaction
           content:
@@ -239,6 +326,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Transaction"
+              example:
+                Id: "550e8400-e29b-41d4-a716-446655440000"
+                Reference: "CONTRACT-2024-001"
+                Status: 50
+                CreatedDateTime: "2024-01-15T10:30:00Z"
+                ModifiedDateTime: "2024-02-14T10:30:00Z"
         "500":
           description: Internal server error
           content:
@@ -293,6 +386,44 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Transaction"
+              example:
+                Id: "550e8400-e29b-41d4-a716-446655440000"
+                Seal: false
+                Reference: "CONTRACT-2024-001"
+                PostbackUrl: "https://example.com/webhook/signhost"
+                DaysToExpire: 30
+                SendEmailNotifications: true
+                SignRequestMode: 2
+                Language: "en-US"
+                Status: 60
+                Context:
+                  department: "HR"
+                  contract_type: "employment"
+                CreatedDateTime: "2024-01-15T10:30:00Z"
+                ModifiedDateTime: "2024-01-16T09:00:00Z"
+                CanceledDateTime: "2024-01-16T09:00:00Z"
+                CancelationReason: "Contract terms changed"
+                Files: {}
+                Signers:
+                  - Id: "signer1"
+                    UniqueId: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    Email: "john.doe@example.com"
+                    Verifications:
+                      - Type: "Scribble"
+                        RequireHandsignature: true
+                    SendSignRequest: true
+                    SignRequestMessage: "Please review and sign the attached employment contract."
+                    Language: "en-US"
+                    SignUrl: "https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-16T09:00:00Z"
+                Receivers:
+                  - Id: "880e8400-e29b-41d4-a716-446655440003"
+                    Email: "hr@example.com"
+                    Message: "The employment contract has been signed and is attached."
+                    Language: "en-US"
+                    CreatedDateTime: "2024-01-15T10:30:00Z"
+                    ModifiedDateTime: "2024-01-15T10:30:00Z"
         "401":
           description: Unauthorized - user not creator of transaction
           content:
@@ -740,11 +871,23 @@ components:
           description: List of signers for the transaction
           items:
             $ref: "#/components/schemas/CreateSignerRequest"
+          example:
+            - Email: "john.doe@example.com"
+              SendSignRequest: true
+              SignRequestMessage: "Please review and sign the attached employment contract."
+              Language: "en-US"
+              Verifications:
+                - Type: "Scribble"
+                  RequireHandsignature: true
         Receivers:
           type: array
           description: List of receivers who get copies of completed documents
           items:
             $ref: "#/components/schemas/CreateReceiverRequest"
+          example:
+            - Email: "hr@example.com"
+              Message: "The employment contract has been signed and is attached."
+              Language: "en-US"
       required:
         - Seal
     Transaction:
@@ -836,6 +979,9 @@ components:
           description: |
             Custom JSON object for additional transaction metadata that was provided during creation.
           additionalProperties: true
+          example:
+            department: "HR"
+            contract_type: "employment"
         CreatedDateTime:
           type: string
           format: date-time
@@ -858,6 +1004,13 @@ components:
             Key is the file ID, value is the file information.
           additionalProperties:
             $ref: "#/components/schemas/FileEntry"
+          example:
+            contract.pdf:
+              DisplayName: "Employment Contract.pdf"
+              Links:
+                - Rel: "file"
+                  Type: "application/pdf"
+                  Link: "https://api.signhost.com/api/transaction/550e8400-e29b-41d4-a716-446655440000/file/contract.pdf"
         Signers:
           type: array
           description: |
@@ -866,6 +1019,19 @@ components:
             an individual who needs to sign the document or has already completed the signing process.
           items:
             $ref: "#/components/schemas/Signer"
+          example:
+            - Id: "signer1"
+              UniqueId: "d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+              Email: "john.doe@example.com"
+              Verifications:
+                - Type: "Scribble"
+                  RequireHandsignature: true
+              SendSignRequest: true
+              SignRequestMessage: "Please review and sign the attached employment contract."
+              Language: "en-US"
+              SignUrl: "https://view.signhost.com/sign/d3c93bd6-f1ce-48e7-8c9c-c2babfdd4034"
+              CreatedDateTime: "2024-01-15T10:30:00Z"
+              ModifiedDateTime: "2024-01-15T10:30:00Z"
         Receivers:
           type: array
           description: |
@@ -874,6 +1040,13 @@ components:
             and all required signatures have been obtained.
           items:
             $ref: "#/components/schemas/Receiver"
+          example:
+            - Id: "880e8400-e29b-41d4-a716-446655440003"
+              Email: "hr@example.com"
+              Message: "The employment contract has been signed and is attached."
+              Language: "en-US"
+              CreatedDateTime: "2024-01-15T10:30:00Z"
+              ModifiedDateTime: "2024-01-15T10:30:00Z"
         CancelationReason:
           type: string
           description: >
@@ -888,7 +1061,7 @@ components:
 
         **Key Requirements:**
         - Email address is mandatory
-        - Either Authentications or Verifications must be provided (or both)
+        - Authentications and Verifications are both optional; a signer without a sign step gets a Consent verification added
         - Signers with AllowDelegation enabled cannot have Authentications
         - SendSignRequest determines if sign request emails are sent automatically
       properties:
@@ -959,25 +1132,29 @@ components:
             signed.
 
 
-            **Critical Requirement:** You **must** use one of the following verification methods as the **last** verification in the list:
+            **Order:** Verifications come in two kinds. Regular verifications
 
-            - Consent
+            (for example iDIN or iDEAL) identify the signer. Sign steps (Scribble,
 
-            - PhoneNumber
+            Consent and CSC Qualified) are where the signer signs. Put all regular
 
-            - Scribble
+            verifications first and all sign steps after them. A signer can have
 
-            - CSC Qualified*
+            several of each. CSC Qualified must be the very last verification, so it
 
+            can be used at most once. A list in the wrong order is rejected with an
 
-            **Important Notes:**
-
-            - CSC Qualified **must always be the final verification** if used
-
-            - The other three methods (Consent, PhoneNumber, Scribble) can be succeeded by other verification methods
+            error and is never reordered.
 
 
-            Common mistake: Providing only authentication methods (e.g., iDIN) without including one of these required final verification methods.
+            **Default:** If the list has no sign step, a Consent step is added at the
+
+            end. `[iDIN]` is therefore valid and results in `[iDIN, Consent]`.
+
+
+            See [SignerVerification](/openapi/models/SignerVerification) for the
+
+            kind of each verification type and examples.
           items:
             $ref: "#/components/schemas/SignerVerification"
         SendSignRequest:
@@ -1389,35 +1566,34 @@ components:
 
         **Important:** The "Type" property is case-sensitive and must be capitalized.
 
-        **Critical Requirement:** You **must** use one of the following verification methods as the **last** verification in your verifications list:
+        **Kinds:** A verification is either a regular verification or a sign step. Each
+        verification type below is labelled with its kind.
 
-        - Consent
-        - PhoneNumber
-        - Scribble
-        - CSC Qualified*
+        - Regular verifications identify the signer, for example iDIN, iDEAL or PhoneNumber.
+        - Sign steps are where the signer signs: Scribble, Consent and CSC Qualified.
 
-        **Rules for CSC Qualified:**
+        **Order:**
 
-        - This method **must always be the absolute final verification** - nothing can come after it
+        - Put all regular verifications first and all sign steps after them. You can use several of each.
+        - CSC Qualified must be the very last verification, so you can use it at most once.
+        - A list in the wrong order is rejected with an error. It is never reordered.
 
-        **Rules for Consent, PhoneNumber, and Scribble:**
-
-        - These three can be used as the final verification method
-        - They are commonly used when you want additional verification steps before the final consent/signature
-
-        **Common Mistakes:**
-
-        - Using only authentication methods (e.g., iDIN) without a final verification method
-        - Placing verifications after CSC Qualified
+        **Default:** If the list has no sign step, a Consent step is added at the end.
+        `[iDIN]` is therefore valid and results in `[iDIN, Consent]`.
 
         **Valid Examples:**
 
-        - `[Consent]` ✓
-        - `[iDIN, Consent]` ✓
-        - `[iDIN, PhoneNumber]` ✓
+        - `[iDIN]` ✓ (Consent is added)
+        - `[iDIN, PhoneNumber]` ✓ (Consent is added)
+        - `[iDIN, Scribble, Consent]` ✓
+        - `[Scribble, CSC Qualified]` ✓
         - `[iDIN, CSC Qualified]` ✓
-        - `[CSC Qualified, Consent]` ✗ (Nothing can come after CSC Qualified)
-        - `[iDIN]` ✗ (Missing required final verification)
+
+        **Invalid Examples:**
+
+        - `[Consent, iDIN]` ✗ (A regular verification comes after a sign step)
+        - `[CSC Qualified, Consent]` ✗ (CSC Qualified must be the last verification)
+        - `[CSC Qualified, CSC Qualified]` ✗ (CSC Qualified can be used only once)
 
       discriminator:
         propertyName: Type
@@ -1438,6 +1614,7 @@ components:
     SignerScribbleVerification:
       type: object
       description: Handwritten signature verification
+      x-sign-step: true
       properties:
         Type:
           type: string
@@ -1597,6 +1774,7 @@ components:
     SignerConsentVerification:
       type: object
       description: Consent-based verification
+      x-sign-step: true
       properties:
         Type:
           type: string
@@ -1604,6 +1782,8 @@ components:
     SignerCscVerification:
       type: object
       description: Cloud Signature Consortium (CSC) verification
+      x-sign-step: true
+      x-must-be-last: true
       properties:
         Type:
           type: string
