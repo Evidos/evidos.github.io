@@ -50,7 +50,7 @@ describe("OpenAPI Plugin", () => {
 
       if (plugin.config) {
         try {
-          // biome-ignore lint/suspicious/noExplicitAny: Mock object for testing
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Mock object for testing
           await plugin.config(mockConfig, {} as any, false);
         } catch (_error) {
           // Plugin might fail if OpenAPI file doesn't exist in test environment
