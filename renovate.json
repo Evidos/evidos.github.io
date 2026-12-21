@@ -26,6 +26,12 @@
       "groupSlug": "all-minor-patch",
       "matchUpdateTypes": ["minor", "patch"],
       "matchPackageNames": ["!/^@rspress//", "!@quobix/vacuum"]
+    },
+    {
+      "description": "Bump Bun, its types and its Docker image together, so CI tests the version the image runs. The 3-day wait also covers the Docker image, which best-practices only applies to npm.",
+      "groupName": "Bun",
+      "matchPackageNames": ["bun", "@types/bun", "bun-types", "oven/bun"],
+      "minimumReleaseAge": "3 days"
     }
   ],
   "osvVulnerabilityAlerts": true
