@@ -22,7 +22,7 @@
     "@quobix/vacuum": "0.43.2",
     "@rspress/core": "2.2.0",
     "@rspress/plugin-rss": "2.2.0",
-    "@scalar/api-reference-react": "0.9.106",
+    "@scalar/api-reference-react": "0.9.107",
     "@tsconfig/bun": "1.0.12",
     "@types/bun": "1.4.5",
     "micromark": "4.0.3",
