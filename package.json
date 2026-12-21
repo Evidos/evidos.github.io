@@ -2,7 +2,7 @@
   "name": "rspress-beta",
   "version": "1.0.0",
   "private": true,
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "bun run clean && rspress build",
     "clean": "rm -rf doc_build docs/openapi",
@@ -24,7 +24,7 @@
     "@rspress/plugin-rss": "2.2.0",
     "@scalar/api-reference-react": "0.9.106",
     "@tsconfig/bun": "1.0.12",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "micromark": "4.0.3",
     "openapi-types": "12.1.3",
     "rsbuild-plugin-open-graph": "1.1.3",
