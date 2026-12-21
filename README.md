@@ -8,7 +8,7 @@ The official developer documentation for Entrust Signhost REST API.
 
 ## Setup
 
-Requires Bun 1.4.4 or later (it provides the `bun check` type checker and the `bun fmt` formatter). Install the dependencies:
+Requires Bun 1.5.0 or later (it provides the `bun check` type checker, the `bun lint` linter, and the `bun fmt` formatter). Install the dependencies:
 
 ```bash
 bun install
@@ -42,7 +42,7 @@ Check TypeScript types without emitting files:
 bun run typecheck
 ```
 
-Run all linters (includes TypeScript type checking, Biome linting, formatting checks, and OpenAPI linting):
+Run all linters (includes TypeScript type checking, `bun lint`, formatting checks, and OpenAPI linting):
 
 ```bash
 bun run lint
@@ -52,14 +52,14 @@ Or run individual checks:
 
 ```bash
 bun run typecheck    # TypeScript type checking (bun check)
-bun run lint:ts      # Biome linting
+bun run lint:ts      # Linting (bun lint)
 bun run lint:format  # Formatting check (bun fmt --check)
 bun run lint:openapi # Vacuum OpenAPI linting
 ```
 
 ## Formatting
 
-Apply Biome's safe lint fixes and format every file with `bun fmt` (imports are sorted as well):
+Apply the safe fixes from `bun lint` and format every file with `bun fmt` (imports are sorted as well):
 
 ```bash
 bun run format

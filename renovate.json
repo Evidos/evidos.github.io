@@ -26,6 +26,12 @@
       "groupSlug": "all-minor-patch",
       "matchUpdateTypes": ["minor", "patch"],
       "matchPackageNames": ["!/^@rspress//", "!@quobix/vacuum"]
+    },
+    {
+      "description": "Bun updates can need code changes, so they get a pull request of their own and don't hold up the other updates.",
+      "groupName": "Bun",
+      "matchPackageNames": ["bun", "@types/bun", "bun-types", "oven/bun"],
+      "minimumReleaseAge": "3 days"
     }
   ],
   "osvVulnerabilityAlerts": true

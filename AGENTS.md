@@ -35,7 +35,7 @@ evidos.github.io/
 │   ├── instructions/        # LLM instruction files
 │   └── workflows/           # GitHub Actions workflows
 ├── rspress.config.ts        # Rspress configuration
-├── bunfig.toml              # Bun formatter configuration
+├── bunfig.toml              # Bun linter and formatter configuration
 └── package.json             # Dependencies and scripts
 ```
 
@@ -45,8 +45,7 @@ evidos.github.io/
 
 - **`rspress.config.ts`**: Main site configuration, navigation, theme settings
 - **`tsconfig.json`**: TypeScript compiler configuration (used by `bun check`)
-- **`biome.json`**: Biome linter configuration (formatting and import sorting are handled by `bun fmt`)
-- **`bunfig.toml`**: Bun formatter configuration (`bun fmt` sorts imports)
+- **`bunfig.toml`**: Bun linter and formatter configuration (the `bun lint` rules, and import sorting for `bun fmt`)
 - **`vacuum-rules.yaml`**: OpenAPI linting rules
 - **`vacuum-ignore.yaml`**: OpenAPI linting ignore patterns
 
@@ -83,7 +82,7 @@ This repository uses instruction files to guide AI agents when modifying specifi
 
 ### Setup
 
-Requires Bun 1.4.4 or later (pinned in `package.json`), which provides `bun check` and `bun fmt`.
+Requires Bun 1.5.0 or later (pinned in `package.json`), which provides `bun check`, `bun lint`, and `bun fmt`.
 
 ```bash
 bun install
@@ -113,11 +112,11 @@ bun run lint
 
 # Individual checks
 bun run typecheck      # TypeScript type checking (bun check)
-bun run lint:ts        # Biome linting
+bun run lint:ts        # Linting (bun lint)
 bun run lint:format    # Formatting check (bun fmt --check)
 bun run lint:openapi   # OpenAPI spec validation
 
-# Apply safe Biome lint fixes and format all files (bun fmt)
+# Apply safe lint fixes (bun lint) and format all files (bun fmt)
 bun run format
 
 # Run tests
@@ -134,7 +133,7 @@ bun run preview
 
 ### TypeScript/JavaScript
 
-- Use Biome for linting and `bun fmt` for formatting (it also sorts imports)
+- Use `bun lint` for linting and `bun fmt` for formatting (it also sorts imports)
 - TypeScript strict mode enabled
 - Prefer functional components for React
 - Use ES modules (`import`/`export`)
@@ -170,7 +169,7 @@ On every push and PR:
 
 - TypeScript type checking
 - Tests
-- Biome linting
+- Linting (`bun lint`)
 - Formatting check
 - OpenAPI spec validation
 - Build verification
@@ -246,8 +245,7 @@ The Web SDK pages in `docs/sdk/viewer/` are adapted by hand from the private `si
 
 - [Rspress Documentation](https://rspress.dev/)
 - [MDX Documentation](https://mdxjs.com/)
-- [Biome Documentation](https://biomejs.dev/)
-- [Bun Formatter](https://bun.com/docs/format) and [Bun Type Checker](https://bun.com/docs/runtime/check)
+- [Bun Linter](https://bun.com/docs/lint), [Bun Formatter](https://bun.com/docs/format), and [Bun Type Checker](https://bun.com/docs/runtime/check)
 
 ## Maintaining This File
 
