@@ -8,7 +8,7 @@ import type { OpenAPIV3_1 } from "openapi-types";
 
 // Type aliases for OpenAPI 3.1
 type OpenAPIDocument = OpenAPIV3_1.Document;
-type SchemaObject = OpenAPIV3_1.SchemaObject;
+type SchemaObject = Exclude<OpenAPIV3_1.SchemaObject, boolean>;
 type ReferenceObject = OpenAPIV3_1.ReferenceObject;
 type OperationObject = OpenAPIV3_1.OperationObject;
 type MediaType = OpenAPIV3_1.MediaTypeObject;
@@ -251,7 +251,7 @@ export const pluginOpenApi = (
         for (const [modelName, modelSchema] of Object.entries(
           schema.components.schemas,
         )) {
-          if (!modelSchema) continue;
+          if (!modelSchema || typeof modelSchema === "boolean") continue;
 
           // Generate markdown for the model
           const markdown = renderModelMarkdown(
@@ -477,7 +477,7 @@ function renderSchemaInfo(
       if (isReference(itemsSchema)) {
         const refName = itemsSchema.$ref.split("/").pop() as string;
         result += `**Type:** Array of [${refName}](../models/${refName}.md)\n\n`;
-      } else {
+      } else if (typeof itemsSchema !== "boolean") {
         result += `**Type:** Array of ${itemsSchema.type || "objects"}\n\n`;
         if (itemsSchema.properties) {
           result += renderSchemaProperties(itemsSchema, renderReadOnly);
@@ -581,7 +581,7 @@ function renderSchemaContent(
   let result = `Content-Type: \`${contentType}\`\n\n`;
 
   // Render schema if available
-  if (schema) {
+  if (schema && typeof schema !== "boolean") {
     result += renderSchemaInfo(schema, fullSchema, renderReadOnly);
   }
 
@@ -615,8 +615,8 @@ function renderSchemaProperties(
 `;
 
   for (const [propName, propSchema] of Object.entries(properties)) {
-    // Handle references - they don't have readOnly property
-    if (isReference(propSchema)) {
+    // References and boolean schemas don't have a readOnly property
+    if (typeof propSchema === "boolean" || isReference(propSchema)) {
       const isRequired = required.includes(propName);
       const type = getPropertyType(propSchema);
       result += `| **${propName}** | ${type} | ${isRequired ? "**Required**." : ""} |\n`;
@@ -640,7 +640,13 @@ function renderSchemaProperties(
   return `${result}\n`;
 }
 
-function getPropertyType(schema: SchemaObject | ReferenceObject): string {
+function getPropertyType(
+  schema: OpenAPIV3_1.SchemaObject | ReferenceObject,
+): string {
+  if (typeof schema === "boolean") {
+    return "Unknown";
+  }
+
   if ("$ref" in schema) {
     const refName = schema.$ref.split("/").pop();
     return `[${refName}](../models/${refName}.md)`;
@@ -942,7 +948,7 @@ const renderApiModels = (schema: OpenAPIDocument): string => {
 | --------- | ----------- |
 ${Object.entries(schema.components.schemas)
   .map(([modelName, modelSchema]) => {
-    if (!modelSchema || isReference(modelSchema)) return "";
+    if (typeof modelSchema !== "object" || isReference(modelSchema)) return "";
     const description = modelSchema.description?.replace(/\n/g, " ");
 
     return `| [${modelName}](./models/${modelName}) | ${description || ""} |`;
@@ -969,7 +975,9 @@ ${operation.parameters
     if (isReference(param)) return "";
     const required = param.required ? "Yes" : "No";
     const paramSchema =
-      param.schema && !isReference(param.schema) ? param.schema : null;
+      typeof param.schema === "object" && !isReference(param.schema)
+        ? param.schema
+        : null;
 
     return `| **${param.name}** | ${param.in} | ${paramSchema?.type || ""} | ${required} | ${formatMarkdownListForTable(param.description || "")} |`;
   })
@@ -1105,7 +1113,7 @@ function buildDiscriminatorMap(schema: OpenAPIDocument): Map<string, string[]> {
   for (const [schemaName, schemaObj] of Object.entries(
     schema.components.schemas,
   )) {
-    if (!schemaObj || isReference(schemaObj)) continue;
+    if (typeof schemaObj !== "object" || isReference(schemaObj)) continue;
     const { discriminator, oneOf, anyOf, allOf } = schemaObj;
 
     // If there's a discriminator, map children to this parent
