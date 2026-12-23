@@ -107,17 +107,17 @@ Output directory: `doc_build/`
 ### Quality Checks
 
 ```bash
-# Run all checks
-bun run lint
+# Run all checks and build the site, as CI does
+bun run ci
 
 # Individual checks
-bun run typecheck      # TypeScript type checking (bun check)
-bun run lint:ts        # Linting (bun lint)
-bun run lint:format    # Formatting check (bun fmt --check)
-bun run lint:openapi   # OpenAPI spec validation
+bun run typecheck        # TypeScript type checking (bun check)
+bun run lint             # Linting (bun lint)
+bun run format --check   # Formatting check (bun fmt --check)
+bun run lint:openapi     # OpenAPI spec validation
 
-# Apply safe lint fixes (bun lint) and format all files (bun fmt)
-bun run format
+# Apply safe lint fixes (bun lint), then format all files (bun fmt)
+bun run fix
 
 # Run tests
 bun test
