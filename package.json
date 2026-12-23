@@ -9,12 +9,12 @@
     "dev": "rspress dev",
     "preview": "rspress preview",
     "test": "bun test",
-    "format": "bun lint --no-script --fix && bun fmt",
+    "format": "bun fmt",
     "typecheck": "bun check",
-    "lint:ts": "bun lint --no-script",
-    "lint:format": "bun fmt --check",
     "lint:openapi": "vacuum lint --ruleset vacuum-rules.yaml --ignore-file ./vacuum-ignore.yaml --details ./docs/public/openapi.yaml",
-    "lint": "bun run typecheck && bun run lint:ts && bun run lint:format && bun run lint:openapi"
+    "lint": "bun lint --no-script",
+    "fix": "bun run lint --fix && bun run format",
+    "ci": "bun run typecheck && bun run test && bun run lint && bun run format --check && bun run lint:openapi && bun run build"
   },
   "devDependencies": {
     "@apidevtools/swagger-parser": "13.1.0",

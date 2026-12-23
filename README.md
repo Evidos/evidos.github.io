@@ -42,28 +42,30 @@ Check TypeScript types without emitting files:
 bun run typecheck
 ```
 
-Run all linters (includes TypeScript type checking, `bun lint`, formatting checks, and OpenAPI linting):
+Run every check and build the site, as CI does (TypeScript type checking, tests, `bun lint`, formatting checks, and OpenAPI linting):
 
 ```bash
-bun run lint
+bun run ci
 ```
 
 Or run individual checks:
 
 ```bash
-bun run typecheck    # TypeScript type checking (bun check)
-bun run lint:ts      # Linting (bun lint)
-bun run lint:format  # Formatting check (bun fmt --check)
-bun run lint:openapi # Vacuum OpenAPI linting
+bun run typecheck       # TypeScript type checking (bun check)
+bun run lint            # Linting (bun lint)
+bun run format --check  # Formatting check (bun fmt --check)
+bun run lint:openapi    # Vacuum OpenAPI linting
 ```
 
 ## Formatting
 
-Apply the safe fixes from `bun lint` and format every file with `bun fmt` (imports are sorted as well):
+Apply the safe fixes from `bun lint`, then format every file with `bun fmt` (imports are sorted as well):
 
 ```bash
-bun run format
+bun run fix
 ```
+
+`bun run format` only formats.
 
 ## Testing
 
