@@ -21,7 +21,7 @@ _Dec. 24, 2026_
 
 ### Bug fixes
 
-- `onError` is now called for failures that were silent, such as when the PDF engine or a document fails to load, a provider can't be started, or a signing action fails
+- `onError` is now called for failures that were silent, such as when the PDF engine fails to load, a document can't be downloaded in the download flow, a provider can't be started, or a signing action fails
 - `onError` now reports the reason a transaction can't be signed as the error code, such as `AlreadyCompleted` or `Rejected`, instead of `UNEXPECTED_ERROR`
 - An error message is now also shown when the connection fails, such as when the signer is offline
 - OpenID providers, iDIN, and DigiD authentication now use the `returnUrl` option
