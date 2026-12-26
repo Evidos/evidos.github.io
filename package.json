@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@apidevtools/swagger-parser": "13.1.0",
-    "@quobix/vacuum": "0.43.2",
+    "@quobix/vacuum": "0.44.0",
     "@rspress/core": "2.2.0",
     "@rspress/plugin-rss": "2.2.0",
     "@scalar/api-reference-react": "0.9.107",
