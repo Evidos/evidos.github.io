@@ -6,7 +6,7 @@
       "name": "rspress-beta",
       "devDependencies": {
         "@apidevtools/swagger-parser": "13.1.0",
-        "@quobix/vacuum": "0.43.2",
+        "@quobix/vacuum": "0.44.0",
         "@rspress/core": "2.2.0",
         "@rspress/plugin-rss": "2.2.0",
         "@scalar/api-reference-react": "0.9.107",
@@ -136,7 +136,7 @@
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.7", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3", "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3" } }, "sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ=="],
 
-    "@quobix/vacuum": ["@quobix/vacuum@0.43.2", "", { "dependencies": { "https-proxy-agent": "^9.1.0", "tar": "^8.1.2" }, "hasInstallScript": true, "bin": { "vacuum": "bin/vacuum.js" } }, "sha512-loWsMXztjqeMJBcJBpZ2TWV73+JqQw/dRuFdQ64ntQOLxbvBoDtjG/IQuAYUcSdaOevE7hSpIn91nhb5nN/XrQ=="],
+    "@quobix/vacuum": ["@quobix/vacuum@0.44.0", "", { "dependencies": { "https-proxy-agent": "^9.1.0", "tar": "^8.1.2" }, "hasInstallScript": true, "bin": { "vacuum": "bin/vacuum.js" } }, "sha512-hOerKuIOmQFCOFHb+rIvF3+Ven5lK2WbbDm/ShuqDuAYc/wJdEDvEsTw6RSi694lxSWJPAB7Pkp48wxnlJOWVw=="],
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.2", "", {}, "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA=="],
 
