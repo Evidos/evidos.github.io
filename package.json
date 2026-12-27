@@ -19,8 +19,8 @@
   "devDependencies": {
     "@apidevtools/swagger-parser": "13.1.0",
     "@quobix/vacuum": "0.44.0",
-    "@rspress/core": "2.2.0",
-    "@rspress/plugin-rss": "2.2.0",
+    "@rspress/core": "2.2.1",
+    "@rspress/plugin-rss": "2.2.1",
     "@scalar/api-reference-react": "0.9.107",
     "@tsconfig/bun": "1.0.12",
     "@types/bun": "1.5.0",
