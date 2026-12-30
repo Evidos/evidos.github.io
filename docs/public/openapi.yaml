@@ -345,15 +345,21 @@ paths:
       description: |
         What this request does depends on the status of the transaction.
 
-        ### Transaction not completed (Status 5 or 10)
+        ### Transaction not completed (Status 5, 10, or 20)
 
         The transaction is cancelled. Its status is set to 60 (Cancelled) and the `Reason` is stored.
 
-        If `SendNotifications` is true, signers who received a sign request are notified of the cancellation.
+        If `SendNotifications` is true, signers who received a sign request are notified of the cancellation. A transaction that has not been started yet is always cancelled without notifications.
 
         The transaction and its data are scheduled for removal. The exact moment is not guaranteed.
 
-        ### Transaction completed (Status 30, 40, 50, 60 or 70)
+        ### Transaction still being signed
+
+        After the last signer has finished, Signhost needs some time to apply the signatures. A request during that time changes nothing and returns `409 Conflict` with a `Retry-After` header. Repeat the request after the number of seconds in that header.
+
+        This usually takes seconds. If applying the signatures gets stuck, the request is accepted 30 minutes after the last signer finished.
+
+        ### Transaction completed (Status 30, 40, 50, 60, or 70)
 
         The transaction is final, so its status does not change and no notifications are sent.
 
@@ -361,7 +367,7 @@ paths:
 
         A cancelled transaction (Status 60) is completed. Cancelling it does not remove its data immediately. Deleting it later is a separate request.
 
-        You never need to repeat this request for a transaction that is not completed.
+        You only need to repeat this request after a `409 Conflict` response.
       tags:
         - Transactions
       parameters:
@@ -425,6 +431,14 @@ paths:
                     Language: "en-US"
                     CreatedDateTime: "2024-01-15T10:30:00Z"
                     ModifiedDateTime: "2024-01-15T10:30:00Z"
+        "400":
+          description: The transaction cannot be deleted, for example because it was already deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                Message: "Transaction already deleted / cancelled"
         "401":
           description: Unauthorized - user not creator of transaction
           content:
@@ -437,6 +451,22 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: The transaction is still being signed. Nothing was changed; try again later.
+          headers:
+            Retry-After:
+              description: Seconds to wait before repeating the request
+              schema:
+                type: integer
+              example: 5
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                title: "Transaction is still being signed"
+                status: 409
+                detail: "The signatures are still being applied; try again later."
         "500":
           description: Internal server error
           content:
