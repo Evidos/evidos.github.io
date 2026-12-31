@@ -17,7 +17,7 @@
     "ci": "bun run typecheck && bun run test && bun run lint && bun run format --check && bun run lint:openapi && bun run build"
   },
   "devDependencies": {
-    "@apidevtools/swagger-parser": "13.1.0",
+    "@apidevtools/swagger-parser": "13.1.1",
     "@quobix/vacuum": "0.44.0",
     "@rspress/core": "2.2.1",
     "@rspress/plugin-rss": "2.2.1",
